@@ -1,41 +1,41 @@
-# KOrunner 🏃‍♂️💨
+# KOrunner · A Kotlin endless runner for Android
 
-KOrunner is a lightweight, custom-built endless runner game for Android, written entirely in Kotlin. It demonstrates how to create a performant 2D game using standard Android APIs without relying on heavy external game engines.
+[Case study](https://icey-portfolio.vercel.app/projects/korunner) · [Run locally](#run-locally) · [Game loop](#game-loop)
 
-## 🎮 Overview
+Guide a duck past a stream of mushrooms. Pick **Easy**, **Medium** or **Hard**, then tap the screen to jump. Try changing the timing of your jump as the gaps between obstacles shift.
 
-The player controls a duck that must jump over mushroom obstacles to survive. The game features a custom game loop, physics-based movement, and dynamic rendering using the Android `Canvas` and `SurfaceView`.
+## Game loop
 
-## ✨ Features
+KOrunner uses Android's SurfaceView, Canvas and Paint directly. The loop targets 60 frames per second. Actual frame rate depends on the device.
 
-*   **Three Difficulty Levels**: Choose between Easy, Medium, and Hard modes to test your reflexes.
-*   **Custom Game Engine**: Built from scratch using `SurfaceView` for optimized performance (60 FPS target).
-*   **Procedural Generation**: Obstacles and clouds are generated algorithmically for endless replayability.
-*   **Physics System**: Implements gravity, velocity, and collision detection.
-*   **Immersive Experience**: Full-screen mode with hidden system UI.
+| Stage | What happens |
+| --- | --- |
+| Input | A tap requests a jump. |
+| Update | Gravity changes vertical velocity. Obstacles and clouds move across the scene. |
+| Collision | Axis-aligned bounding boxes check whether the player overlaps an obstacle. |
+| Draw | Canvas draws the current frame on the surface. |
 
-## 🛠 Tech Stack
+Bounding boxes make collision tests inexpensive. They also approximate the shape of the duck and mushrooms, so the corners of a box can touch before the visible sprites do.
 
-*   **Language**: Kotlin
-*   **UI/Rendering**: Android SDK (`SurfaceView`, `Canvas`, `Paint`)
-*   **Architecture**: Custom Game Loop
-*   **Minimum SDK**: API 31
+## Run locally
 
-## 🚀 Getting Started
+Use Android Studio and a device or emulator running Android 12 (API 31) or later.
 
-1.  **Clone the repository**:
-    ```bash
-    git clone https://github.com/Icey067/KOrunner-Android.git
-    ```
-2.  **Open in Android Studio**.
-3.  **Build and Run**: Connect your Android device or start an emulator and run the app.
+```bash
+git clone https://github.com/Icey067/KOrunner-Android.git
+cd KOrunner-Android
+```
 
-## 🕹 How to Play
+1. Open the cloned folder in Android Studio and let Gradle sync.
+2. Choose the app configuration and select a device.
+3. Press **Run**, select a difficulty and tap to jump.
 
-*   **Tap any button** on the menu to navigate.
-*   **Tap the screen** while playing to **JUMP**.
-*   Avoid the mushrooms and survive as long as possible!
+## Manual checks
 
-## 📜 License
+- Try all three difficulty settings and compare obstacle timing.
+- Jump just before an obstacle, then try a run without jumping to check collisions.
+- Background and resume the app to check that rendering recovers correctly.
 
-This project is licensed under the Apache-2.0 License.
+## License
+
+Apache-2.0
